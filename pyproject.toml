@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctx-pack"
+version = "0.1.0"
+description = "Pack a project directory into Markdown for AI chat context."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "ctx-pack contributors" }]
+keywords = ["cli", "markdown", "context", "ai", "clipboard"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "pathspec>=0.12.1",
+  "pyperclip>=1.8.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/YOUR-USERNAME/ctx-pack"
+Repository = "https://github.com/YOUR-USERNAME/ctx-pack"
+Issues = "https://github.com/YOUR-USERNAME/ctx-pack/issues"
+
+[project.scripts]
+ctx-pack = "ctx_pack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
